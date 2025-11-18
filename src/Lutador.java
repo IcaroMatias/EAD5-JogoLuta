@@ -15,16 +15,17 @@ public abstract class Lutador {
 
     //Métodos Obrigatórios
 
-    public abstract void atacar(Lutador op);
+    public abstract void atacar(Lutador oponente);
 
-    public abstract void especial(Lutador op);
+    public abstract void especial(Lutador oponente);
 
-    public void defender(Lutador op) {
+    public void defender(Lutador oponente) {
+        System.out.println("Saude "+ this.vida);
         this.energia += 5;
-        this.vida -= op.forca / 0.4;
+        this.vida -= oponente.forca / 0.4;
     }
 
-    public void mostrarStatus(Lutador op) {
+    public void mostrarStatus(Lutador oponente) {
         System.out.println("---------------Informações Jogador---------------");
         System.out.println("Nome: " + this.nome);
         System.out.println("Vida: " + this.vida);
@@ -32,7 +33,7 @@ public abstract class Lutador {
         System.out.println("-------------------------------------------------");
     }
 
-    public boolean estaVivo(Lutador op) {
+    public boolean estaVivo(Lutador oponente) {
         if (this.vida < 0) {
             System.out.println("Jogador vivo.");
             return true;
